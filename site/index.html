@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sony Ericsson T68i Micro-Kernel Rust OS (sony-ericsson-t68i)</title>
+  <meta name="description" content="Freestanding #![no_std] #![no_main] micro-kernel OS in pure Rust for the Sony Ericsson T68i — features, architecture, 1 MB flash report, and COCOMO II.2000 analysis.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>sony-ericsson-t68i</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#architecture">Architecture</a>
+        <a href="#features">Features</a>
+        <a href="#reports">Verification</a>
+        <a href="#cocomo">COCOMO Report</a>
+        <a href="https://github.com/Mr-Kumar-Abhishek/sony-ericsson-t68i" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="border-top: none;">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Freestanding #![no_std] #![no_main] · Zero Crates · Zero WASM</span>
+          <h1>Sony Ericsson T68i Micro-Kernel OS in Pure Rust</h1>
+          <p class="lead">
+            A bare-metal capability micro-kernel and hardware driver suite modeled on the 2002
+            Arctic Blue Sony Ericsson T68i — built with zero external crates, targeting both
+            <code>aarch64-unknown-none</code> and Ericsson <code>armv4t-none-eabi</code>
+            within a strict 1 MB NOR flash ceiling.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/Mr-Kumar-Abhishek/sony-ericsson-t68i" target="_blank" rel="noopener">View Repository</a>
+            <a class="btn" href="#cocomo">COCOMO II.2000 Report</a>
+            <a class="btn" href="https://m.gsmarena.com/sony_ericsson_t68i-325.php" target="_blank" rel="noopener">GSMArena Reference</a>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-val">4,124 B</div>
+              <div class="kpi-lbl">of 1 MB Flash (0.39%)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val">19 / 19</div>
+              <div class="kpi-lbl">Unit &amp; Kernel Tests</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val">0 Crates</div>
+              <div class="kpi-lbl">Pure Rust + 0 WASM</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val">2 Targets</div>
+              <div class="kpi-lbl">AArch64 &amp; ARMv4T</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="t68i-shell" aria-label="Interactive T68i Hardware Preview">
+          <div class="shell-head">
+            <span class="shell-title">T68i Arctic Blue Simulator</span>
+            <span class="state-pill" id="t68i-pill">Joystick: Standby</span>
+          </div>
+          <div class="stn-screen">
+            <div class="lcd-meta"><span>STN LCD</span><span>101×80 · 256 Colors</span></div>
+            <div class="lcd-content" id="t68i-screen-text"></div>
+          </div>
+          <div class="ctrl-grid">
+            <button class="mode-btn selected" type="button" data-t68i-mode="standby">Joystick Standby</button>
+            <button class="mode-btn" type="button" data-t68i-mode="communicam">MCA-25 + MMS</button>
+            <button class="mode-btn" type="button" data-t68i-mode="game">Play Erix</button>
+            <button class="mode-btn" type="button" data-t68i-mode="call">Incoming Call</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <h2>Micro-Kernel Workspace Architecture</h2>
+        <p class="section-sub">Four decoupled <code>#![no_std]</code> crates enforce least-privilege capability tokens and bounded IPC.</p>
+        <div class="arch-grid">
+          <article class="card">
+            <h3>crates/t68i-arch</h3>
+            <p>AArch64 &amp; Ericsson ARM7TDMI (ARMv4T) <code>_start</code> boot assembly, vectors, volatile MMIO, and freestanding C memory intrinsics.</p>
+          </article>
+          <article class="card">
+            <h3>crates/t68i-kernel</h3>
+            <p>Capability tokens, priority scheduler, bounded FIFO IPC, IRQ ring, 1 kHz timer, 128 KB SRAM budget, and 1 MB <code>T68Fs</code>.</p>
+          </article>
+          <article class="card">
+            <h3>crates/t68i-drivers</h3>
+            <p>101×80 256-color STN LCD, 5-way joystick, MCA-25 CommuniCam, GSM/GPRS/HSCSD/MMS, Bluetooth 1.0b, IrDA, monophonic audio, and BST-14 PMU.</p>
+          </article>
+          <article class="card">
+            <h3>crates/t68i-os</h3>
+            <p>Freestanding <code>#![no_main]</code> firmware image hosting isolated servers: <code>DisplayUi</code>, <code>TelephonyMms</code>, <code>CommuniCam</code>, <code>Connectivity</code>, <code>PimGames</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2>Sony Ericsson T68i Features &amp; Drivers</h2>
+        <p class="section-sub">Every hardware subsystem from GSMArena's T68i specification modeled in Rust.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Sony Ericsson T68i Specification</th>
+                <th>Micro-Kernel Driver &amp; Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Platform / CPU</strong></td>
+                <td>Dual-controller (AVR UI MCU + ARM7TDMI baseband)</td>
+                <td>Freestanding <code>#![no_std]</code> <code>#![no_main]</code> boot &amp; linker scripts (<code>AArch64</code> + <code>ARMv4T</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Display</strong></td>
+                <td>STN, <strong>101 × 80</strong>, <strong>256 colors</strong></td>
+                <td><code>Rgb332</code> 8-bit color model + <code>StnDisplayDriver</code> (wallpapers, Photo Call, screensaver)</td>
+              </tr>
+              <tr>
+                <td><strong>Navigation</strong></td>
+                <td>5-way <strong>Joystick</strong>, numeric keypad, side volume keys</td>
+                <td><code>JoystickDriver</code> (<code>Up</code>/<code>Down</code>/<code>Left</code>/<code>Right</code>/<code>Press</code>) + <code>SideKey</code> volume control</td>
+              </tr>
+              <tr>
+                <td><strong>Camera Accessory</strong></td>
+                <td>Clip-on <strong>MCA-25 CommuniCam</strong> (<code>640×480</code> VGA, no built-in cam)</td>
+                <td>Hot-pluggable <code>CommuniCamDriver</code> feeding <code>T68Fs</code> and MMS over GPRS Class 4</td>
+              </tr>
+              <tr>
+                <td><strong>Memory &amp; Flash</strong></td>
+                <td><strong>1 MB</strong> shared dynamic NOR flash (256 × 4 KB sectors, no card slot)</td>
+                <td>128 KB SRAM cap + <code>T68Fs</code> (500×8 contacts, 10/10/10 calls, 300 events, 1,000s voice memo)</td>
+              </tr>
+              <tr>
+                <td><strong>Cellular &amp; Data</strong></td>
+                <td>Tri-band GSM 900/1800/1900, GPRS Class 4 (3+1), HSCSD, MMS, WAP 2.0</td>
+                <td><code>GsmModemDriver</code> supporting MMS, HSCSD/GPRS Class 4 bearer switching, and Photo Call</td>
+              </tr>
+              <tr>
+                <td><strong>Wireless &amp; Audio</strong></td>
+                <td>Bluetooth 1.0b, IrDA, Monophonic ringtones + Composer, vibration</td>
+                <td><code>ConnectivityDriver</code> (BT 1.0b OBEX + IrDA) &amp; <code>AudioDriver</code></td>
+              </tr>
+              <tr>
+                <td><strong>Battery &amp; Games</strong></td>
+                <td><strong>700 mAh</strong> Li-Ion BST-14 (300h standby / 11h talk); <em>Erix</em>, <em>Naval Fleet</em>, <em>Arizona</em></td>
+                <td><code>PmuDriver</code> + <code>PimGamesServer</code> with automatic game pause &amp; resume on incoming calls</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="reports">
+      <div class="container">
+        <h2>Verification &amp; 1 MB Flash Footprint</h2>
+        <p class="section-sub">Verified across workspace unit/integration tests and dual-target bare-metal builds.</p>
+        <div class="report-grid">
+          <div class="card">
+            <h3>1 MB NOR Flash Budget</h3>
+            <p><code>target/release/t68i-os.bin</code> occupies <strong>4,124 bytes</strong> out of <strong>1,048,576 bytes</strong> (<code>0.39%</code> utilized).</p>
+            <div class="flash-bar-track"><div class="flash-bar-fill"></div></div>
+            <p><span class="badge-ok">PASS</span> Enforced in <code>make size</code> and GitHub Actions bare-metal CI jobs.</p>
+          </div>
+          <div class="card">
+            <h3>Workspace Test Suite (19 / 19)</h3>
+            <p>
+              <span class="badge-ok">1 passed</span> <code>t68i-arch</code> (MMIO roundtrip)<br>
+              <span class="badge-ok">7 passed</span> <code>t68i-kernel</code> (Caps, IPC, IRQ, 128KB SRAM, 1MB T68Fs, Scheduler, Timer)<br>
+              <span class="badge-ok">8 passed</span> <code>t68i-drivers</code> (STN, Joystick, MCA-25, GSM/GPRS/HSCSD, BT/IrDA, Audio, PMU, Flash)<br>
+              <span class="badge-ok">3 passed</span> <code>t68i-os</code> (CommuniCam &rarr; MMS, Call Pause/Resume, Least-Privilege IPC)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cocomo">
+      <div class="container">
+        <h2>COCOMO II.2000 &amp; COCOMO 81 Engineering Report</h2>
+        <p class="section-sub">
+          Post-Architecture &amp; Basic COCOMO 81 analysis (<code>85 INR = 1 USD</code>, <code>$11,257.20/PM</code>, <code>152 hrs/PM</code>).
+          <a href="https://github.com/Mr-Kumar-Abhishek/sony-ericsson-t68i/blob/main/docs/COCOMO-2000-REPORT.md" target="_blank" rel="noopener">Read full Markdown report &rarr;</a>
+        </p>
+
+        <div class="table-wrap" style="margin-bottom: 1.3rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Component / Language</th>
+                <th class="num">Files</th>
+                <th class="num">Total Lines</th>
+                <th class="num">Blank</th>
+                <th class="num">Comments</th>
+                <th class="num">SLOC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Rust (<code>crates/*</code>)</td><td class="num">26</td><td class="num">2,026</td><td class="num">243</td><td class="num">67</td><td class="num"><strong>1,716</strong></td></tr>
+              <tr><td>Linker, Manifests, Makefile &amp; CI</td><td class="num">10</td><td class="num">307</td><td class="num">37</td><td class="num">0</td><td class="num"><strong>270</strong></td></tr>
+              <tr><td>Markdown Docs (<code>README.md</code>)</td><td class="num">1</td><td class="num">42</td><td class="num">10</td><td class="num">0</td><td class="num"><strong>32</strong></td></tr>
+              <tr><td>Other Config (<code>.gitignore</code>, <code>LICENSE</code>)</td><td class="num">2</td><td class="num">26</td><td class="num">4</td><td class="num">0</td><td class="num"><strong>22</strong></td></tr>
+              <tr><td><strong>Code, Configs &amp; Build Subtotal</strong></td><td class="num"><strong>36</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>1,986</strong></td></tr>
+              <tr><td><strong>All Tracked Text Total</strong></td><td class="num"><strong>39</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>2,040</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-cocomo-tab="code">Code &amp; Configs (K = 1.986)</button>
+          <button class="tab-btn" type="button" data-cocomo-tab="all">All Tracked Text (K = 2.040)</button>
+        </div>
+
+        <div class="table-wrap" id="cocomo-panel-code">
+          <table>
+            <thead>
+              <tr><th>Model (K = 1.986)</th><th class="num">Effort (PM)</th><th class="num">Hours</th><th class="num">Schedule (mo)</th><th class="num">Team</th><th class="num">Cost (USD)</th><th class="num">Cost (INR)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Basic COCOMO 81 — Organic</td><td class="num">4.93</td><td class="num">749.8</td><td class="num">4.58</td><td class="num">1.08</td><td class="num"><strong>$55,529</strong></td><td class="num"><strong>47,19,965</strong></td></tr>
+              <tr><td>Basic COCOMO 81 — Semi-Detached</td><td class="num">6.47</td><td class="num">983.3</td><td class="num">4.81</td><td class="num">1.35</td><td class="num"><strong>$72,826</strong></td><td class="num"><strong>61,90,238</strong></td></tr>
+              <tr><td>COCOMO II.2000 — Nominal</td><td class="num">6.25</td><td class="num">950.3</td><td class="num">6.57</td><td class="num">0.95</td><td class="num"><strong>$70,383</strong></td><td class="num"><strong>59,82,523</strong></td></tr>
+              <tr><td>COCOMO II.2000 — Classical Calibrated</td><td class="num">2.76</td><td class="num">419.2</td><td class="num">4.99</td><td class="num">0.55</td><td class="num"><strong>$31,045</strong></td><td class="num"><strong>26,38,828</strong></td></tr>
+              <tr><td>COCOMO II.2000 — AI-Tools Calibrated</td><td class="num">1.17</td><td class="num">177.7</td><td class="num">3.84</td><td class="num">0.30</td><td class="num"><strong>$13,164</strong></td><td class="num"><strong>11,18,961</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap hidden" id="cocomo-panel-all">
+          <table>
+            <thead>
+              <tr><th>Model (K = 2.040)</th><th class="num">Effort (PM)</th><th class="num">Hours</th><th class="num">Schedule (mo)</th><th class="num">Team</th><th class="num">Cost (USD)</th><th class="num">Cost (INR)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Basic COCOMO 81 — Organic</td><td class="num">5.07</td><td class="num">771.2</td><td class="num">4.63</td><td class="num">1.09</td><td class="num"><strong>$57,115</strong></td><td class="num"><strong>48,54,810</strong></td></tr>
+              <tr><td>Basic COCOMO 81 — Semi-Detached</td><td class="num">6.67</td><td class="num">1,013.3</td><td class="num">4.86</td><td class="num">1.37</td><td class="num"><strong>$75,048</strong></td><td class="num"><strong>63,79,055</strong></td></tr>
+              <tr><td>COCOMO II.2000 — Nominal</td><td class="num">6.44</td><td class="num">978.8</td><td class="num">6.63</td><td class="num">0.97</td><td class="num"><strong>$72,490</strong></td><td class="num"><strong>61,61,649</strong></td></tr>
+              <tr><td>COCOMO II.2000 — Classical Calibrated</td><td class="num">2.83</td><td class="num">430.9</td><td class="num">5.03</td><td class="num">0.56</td><td class="num"><strong>$31,911</strong></td><td class="num"><strong>27,12,441</strong></td></tr>
+              <tr><td>COCOMO II.2000 — AI-Tools Calibrated</td><td class="num">1.20</td><td class="num">182.4</td><td class="num">3.87</td><td class="num">0.31</td><td class="num"><strong>$13,508</strong></td><td class="num"><strong>11,48,221</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="cmd-box">make test &amp;&amp; make size &amp;&amp; readelf -h -l -S target/release/t68i-os</div>
+      <p>
+        Repository: <a href="https://github.com/Mr-Kumar-Abhishek/sony-ericsson-t68i" target="_blank" rel="noopener">Mr-Kumar-Abhishek/sony-ericsson-t68i</a>
+        &middot;
+        Report: <a href="https://github.com/Mr-Kumar-Abhishek/sony-ericsson-t68i/blob/main/docs/COCOMO-2000-REPORT.md" target="_blank" rel="noopener">COCOMO-2000-REPORT.md</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

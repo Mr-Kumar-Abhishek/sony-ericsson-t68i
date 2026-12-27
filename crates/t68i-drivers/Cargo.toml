@@ -1,0 +1,9 @@
+[package]
+name = "t68i-drivers"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Hardware drivers for Sony Ericsson T68i (101x80 256-color STN, 5-way joystick, MCA-25 CommuniCam, GSM/GPRS/HSCSD, BT 1.0b, IrDA, 700mAh BST-14)"
+
+[dependencies]
+t68i-arch = { path = "../t68i-arch" }

@@ -1,0 +1,6 @@
+[package]
+name = "t68i-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Capability-based micro-kernel (IPC, scheduler, IRQ ring, 128KB SRAM, 1MB T68Fs) for Sony Ericsson T68i"

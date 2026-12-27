@@ -1,0 +1,11 @@
+[package]
+name = "t68i-os"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Freestanding #![no_std] #![no_main] micro-kernel firmware image for Sony Ericsson T68i"
+
+[dependencies]
+t68i-arch = { path = "../t68i-arch" }
+t68i-kernel = { path = "../t68i-kernel" }
+t68i-drivers = { path = "../t68i-drivers" }

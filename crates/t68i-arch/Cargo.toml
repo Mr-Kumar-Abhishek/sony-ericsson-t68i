@@ -1,0 +1,6 @@
+[package]
+name = "t68i-arch"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Freestanding AArch64 and ARMv4T bootstrap, MMIO, and intrinsics for Sony Ericsson T68i"
