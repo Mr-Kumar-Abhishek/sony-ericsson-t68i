@@ -61,7 +61,10 @@ mod tests {
     #[test]
     fn bluetooth_1_0b_and_irda_require_radio_on() {
         let mut conn = ConnectivityDriver::new();
-        assert_eq!(conn.send_bt_obex(), Err(ConnectivityError::BluetoothDisabled));
+        assert_eq!(
+            conn.send_bt_obex(),
+            Err(ConnectivityError::BluetoothDisabled)
+        );
         assert_eq!(conn.send_irda_frame(), Err(ConnectivityError::IrdaDisabled));
 
         conn.set_bluetooth(true);

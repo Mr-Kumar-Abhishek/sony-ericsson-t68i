@@ -93,7 +93,10 @@ mod tests {
         assert_eq!(ep.recv(), Err(IpcError::MailboxEmpty));
         assert!(ep.send(Message::new(1, 10, 100, 200)).is_ok());
         assert!(ep.send(Message::new(2, 20, 300, 400)).is_ok());
-        assert_eq!(ep.send(Message::new(3, 30, 0, 0)), Err(IpcError::MailboxFull));
+        assert_eq!(
+            ep.send(Message::new(3, 30, 0, 0)),
+            Err(IpcError::MailboxFull)
+        );
 
         let m1 = ep.recv().unwrap();
         assert_eq!(m1.sender, 1);

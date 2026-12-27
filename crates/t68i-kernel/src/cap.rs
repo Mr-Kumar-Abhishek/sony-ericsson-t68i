@@ -52,7 +52,10 @@ mod tests {
     fn least_privilege_capabilities_enforced() {
         let ui_caps = CapSet::DISPLAY.union(CapSet::JOYSTICK);
         assert!(ui_caps.require(CapSet::DISPLAY).is_ok());
-        assert_eq!(ui_caps.require(CapSet::MODEM), Err(CapError::PermissionDenied));
+        assert_eq!(
+            ui_caps.require(CapSet::MODEM),
+            Err(CapError::PermissionDenied)
+        );
         assert_eq!(
             ui_caps.require(CapSet::COMMUNICAM),
             Err(CapError::PermissionDenied)

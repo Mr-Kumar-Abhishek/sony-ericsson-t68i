@@ -199,10 +199,7 @@ impl T68iSystem {
         }
     }
 
-    pub fn send_bt_or_irda_score(
-        &mut self,
-        use_bluetooth: bool,
-    ) -> Result<(), ConnectivityError> {
+    pub fn send_bt_or_irda_score(&mut self, use_bluetooth: bool) -> Result<(), ConnectivityError> {
         self.connectivity.set_bluetooth(true);
         self.connectivity.set_irda(true);
         if use_bluetooth {

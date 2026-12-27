@@ -53,7 +53,10 @@ impl T68Fs {
     }
 
     pub fn store_media(&mut self, size_bytes: usize) -> Result<(), FsError> {
-        let next = self.used_bytes.checked_add(size_bytes).ok_or(FsError::FlashFull)?;
+        let next = self
+            .used_bytes
+            .checked_add(size_bytes)
+            .ok_or(FsError::FlashFull)?;
         if next > MAX_FLASH_BYTES {
             return Err(FsError::FlashFull);
         }

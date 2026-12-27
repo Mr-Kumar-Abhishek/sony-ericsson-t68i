@@ -24,7 +24,10 @@ impl SramBudget {
     }
 
     pub fn alloc(&mut self, bytes: usize) -> Result<usize, MemError> {
-        let next = self.allocated.checked_add(bytes).ok_or(MemError::OutOfSram)?;
+        let next = self
+            .allocated
+            .checked_add(bytes)
+            .ok_or(MemError::OutOfSram)?;
         if next > SRAM_BUDGET_BYTES {
             return Err(MemError::OutOfSram);
         }
